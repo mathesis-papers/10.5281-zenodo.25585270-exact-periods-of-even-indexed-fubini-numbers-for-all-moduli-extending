@@ -1,0 +1,23 @@
+{
+  "id": "prov249938",
+  "revision": 2,
+  "problem_ids": [
+    "prov249938"
+  ],
+  "topic": "Least eventual periods and periodicity from index one for even-indexed Fubini numbers",
+  "title": "Exact periods of even-indexed Fubini numbers for all moduli, extending Volkopat's proof of Provvedi's conjecture",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We extend Volkopat's solution (28 November 2026, OMA.solution) of Federico Provvedi's prime-period conjecture in OEIS A249938 (revision 76, Comments, 7 November 2020) to all moduli. Pairing opposite residues and tracking their cancellation at prime powers gives the least eventual period of the even-indexed Fubini numbers. We also characterize the moduli for which this period holds from the first positive index.",
+  "summary": "Volkopat's solution covers Provvedi's prime period and the uniform gcd of 288. The written extension gives the least eventual period for every modulus by prime-power factorization. Periodicity from index one holds exactly when the modulus is divisible by none of 16, 243 or the cubes of primes at least five.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/94d226ebef4ab4d8c191614dd217ffe6414776b3/D5/S1/Recurrence/Periodic/ProvvediEvenFubiniLeastPrimePeriod.lean#L476"
+}

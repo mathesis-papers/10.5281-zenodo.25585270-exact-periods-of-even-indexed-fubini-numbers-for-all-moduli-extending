@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Exact periods of even-indexed Fubini numbers for all moduli, extending Volkopat's proof of Provvedi's conjecture},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Even-indexed Fubini numbers; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact periods of even-indexed Fubini numbers for all moduli, extending Volkopat's proof of Provvedi's conjecture}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}\setlength{\emergencystretch}{2em}
+We extend Volkopat's solution (28 November 2026, \texttt{OMA.solution}~\cite{vol}) of Federico Provvedi's prime-period conjecture in OEIS A249938 (revision 76, Comments, 7 November 2020) to all moduli. Pairing opposite residues and tracking their cancellation at prime powers gives the least eventual period of the even-indexed Fubini numbers. We also characterize the moduli for which this period holds from the first positive index.
+\end{abstract}
+
+\section{Provvedi's conjectures}
+Let $S(N,k)$ count partitions of an $N$-element set into $k$ nonempty
+blocks. Write $F_N=\sum_{k=0}^N k!S(N,k)$ for the Fubini numbers.
+The sequence $a(n)=F_{2n}$ begins $1,3,75,4683,545835$
+\cite[\textsc{Formula}]{oeis}. Under \lq\lq Conjectures from Federico
+Provvedi'' in \cite[\textsc{Comments}]{oeis} we read
+\begin{quote}
+\lq\lq For $n>1$, $a(n+1)-a(n)$ == 0 (mod $m$) if and only if $m$ divides 288.''
+
+\lq\lq This sequence is a periodic sequence modulo $m$, and if $m$ is the
+$k$-th prime, the periods of $\{a(n)\}$ over $k$-th prime is the sequence
+of the number of nonzero quadratic residues modulo $k$-th prime, for all
+$k>0$.''
+\end{quote}
+We follow the example modulo $23$ in that comment and start at $n=1$.
+A period is a positive shift preserving all terms in the stated range.
+An eventual period need only work from some index onward.
+
+The prime case has a Lean proof dated 6 November 2026 \cite{lean}.
+Volkopat \cite{vol} proved both prime minimality and the uniform
+difference criterion on 28 November. We recover both from a single
+classification. Poonen determined the periods of the full sequence
+\cite[Theorems 1--6]{poonen}. Sampling every other term gives a period
+but leaves a minimality question. Opposite bases in a power sum now
+contribute to the same square. At $3$ the cancellation even changes
+the growth of the least period between the first two levels.
+
+\begin{theorem}
+Let $M\ge1$ be an integer. For the Fubini numbers $F_k$ counting ordered
+partitions of a $k$-element set, the least eventual period of
+$(F_{2n}\bmod M)_{n\ge1}$ is the least common multiple, with empty value
+one, of the following numbers over the exact prime powers $p^e\parallel M$:
+\[
+ \begin{cases}
+  2^{\max(0,e-5)}&p=2,\\
+  3^{\max(0,e-2)}&p=3,\\
+  p^{e-1}(p-1)/2&p\ge5.
+ \end{cases}
+\]
+This period holds from $n=1$ exactly when $16\nmid M$, $243\nmid M$,
+and $p^3\nmid M$ for every prime $p\ge5$.
+\end{theorem}
+
+\section{The period on a tail}
+For $q=p^e$ with $p$ prime and $e\ge1$, Poonen's finite sum
+\cite[p.~71, (4)]{poonen} gives
+\begin{equation}\label{eq:sum}
+ a(n)\equiv\sum_{j=0}^{q-1} c_j j^{2n}\pmod q,\qquad
+ c_j=\frac{2^{q-1-j}}{2^q-1}.
+\end{equation}
+The denominator is a unit, since $2^q\equiv 2\bmod p$. For completeness,
+let $L$ be the linear functional on polynomials with $L(x^k)=F_k$.
+The exponential generating function $\sum F_k z^k/k!=1/(2-e^z)$
+follows by summing $(e^z-1)^r$ over the number $r$ of ordered blocks.
+Multiplication by $2-e^z$ gives $2L(f(x))-L(f(x+1))=f(0)$
+by coefficient comparison and linearity. Iterate $q$ times and use
+$L((x+q)^{2n})\equiv F_{2n}\pmod q$ to obtain \eqref{eq:sum}.
+
+Write $U(n)$ for the sum restricted to $p\nmid j$ and $V(n)$ for the
+remaining sum. Then $V(n)=0\bmod q$ once $2n\ge e$. Euler's theorem
+makes $U$ periodic from the start. A shift preserving $U$ on any tail
+preserves it everywhere, by translating forward by a multiple of a known
+period. Division with remainder now shows that every eventual period
+of $a$ is a multiple of the least period of $U$.
+
+\subsection{Odd primes at the first level}
+We use the pairing argument of \cite{lean,vol}. For odd $p$ let $m=(p-1)/2$. At $q=p$ we have $c_j=2^{-j}$ in
+$\mathbb F_p$. Pairing opposite residues gives
+\begin{equation}\label{eq:pair}
+ a(n)=\sum_{j=1}^{m} w_j\lambda_j^n,\qquad
+ \lambda_j=j^2,\qquad w_j=2^{-j}+2^{j-1}.
+\end{equation}
+The $\lambda_j$ are distinct and exhaust the nonzero squares, since
+two square roots differ at most by sign. Each satisfies $\lambda_j^m=1$.
+For $p=3$ the only weight vanishes and the period is one.
+
+For $p\ge5$ more than half the weights survive. Indeed $w_j=0$
+exactly when $4^j=-2$, impossible at $p=5$. For $p\ge7$ the solution
+set in $\mathbb Z/m\mathbb Z$ and its translates by one and two are
+disjoint, since $4^m=1$ and $1,4,16$ are pairwise distinct modulo $p$.
+Thus at most $m/3$ weights vanish.
+
+For any period $t$ on a tail, subtract \eqref{eq:pair} at $n$ from
+the same formula at $n+t$ for $m$ consecutive indices beginning at $b$ on
+that tail. The Vandermonde determinant $\prod_{j<k}(\lambda_k-\lambda_j)$
+is nonzero, so $w_j\lambda_j^b(\lambda_j^t-1)=0$ for each $j$.
+Every surviving frequency is a root of $X^{\gcd(m,t)}-1$ by B\'ezout's
+identity. A proper divisor of $m$ is at most $m/2$, so $m\mid t$.
+
+\subsection{Lifting for primes at least five}
+Euler's theorem gives the period $mp^{e-1}$ for $U$. For $e\ge2$ it
+suffices to rule out $t=mp^{e-2}$, since reduction to the first level
+forces every period to be a multiple of $m$. We adapt the isolation of
+residue classes in Poonen's Lemma~2 and Theorem~3
+\cite[pp.~71--73]{poonen} to a pair of opposite classes.
+
+For a unit $j$ put $Q(j)=(j^{p-1}-1)/p$. The binomial theorem gives
+\[
+ j^{2t}\equiv 1+p^{e-1}Q(j)\pmod {p^e},
+\]
+since raising $1+p^s u$ to the $p$th power gives $1+p^{s+1}u$
+modulo $p^{s+2}$ for $s\ge1$. If $t$ worked, division of the difference
+by $p^{e-1}$ would give $\sum_{p\nmid j}c_j Q(j)j^{2n}=0$ modulo $p$
+for all $n$. The same Vandermonde argument forces the coefficient of
+frequency $1$ to vanish.
+
+Write $h=p^{e-1}$. The two classes contributing to that coefficient
+are $1+pk$ and $p-1+pk$ for $0\le k<h$. Modulo $p$ their $Q$ values
+are $-k$ and $k+1$, respectively, by expansion about $1$ and $-1$.
+Their weights reduce to $2^{-k}/2$ and $2^{-k}$. Hence the coefficient is
+\[
+ \sum_{k=0}^{h-1}2^{-k}(1+k/2)=3/2\ne0\quad\text{in }\mathbb F_p.
+\]
+Indeed the geometric sum and its first moment are $2(1-2^{-h})$
+and $2-2(h+1)2^{-h}$, both $1$ modulo $p$ since $p\mid h$ and
+$2^h\equiv2$. This proves minimality.
+
+\subsection{The exceptional prime three}
+Here the preceding coefficient vanishes. We show that the difference
+for a shift $3^r$ has exactly $r+2$ factors of $3$ on a sufficiently
+late tail. Use \eqref{eq:sum} at any precision $q=3^E$ with $E\ge r+3$,
+and let $\Delta_t U(n)=U(n+t)-U(n)$.
+
+Each unit square is $1$ modulo $3$, so
+$\Delta_1^k U(n)\equiv0\bmod 3^k$ for $k\le E$.
+In fact $\Delta_1^2 U(n)\equiv0\bmod27$: the third difference is zero
+modulo $27$, so the second is constant, and at $n=2$ it is
+$a(4)-2a(3)+a(2)\equiv0\bmod27$
+(the nonunits vanish modulo $27$ there).
+Thus $\Delta_1 U(n)\equiv a(3)-a(2)\equiv-9\bmod27$.
+Also $\Delta_1^3 U(n)\equiv0\bmod81$ for $E\ge4$, because
+$(j^2-1)^3\equiv9(j^2-1)\bmod81$ for each unit, by $x^3\equiv x\bmod3$.
+
+Now $\Delta_{3t}=3\Delta_t+3\Delta_t^2+\Delta_t^3$ gives
+$\Delta_3 U(n)\equiv-27\bmod81$. For $t=3^r$ with $r\ge1$,
+$j^{2t}-1$ is divisible by $3^{r+1}$ by repeated cubing.
+Consequently $3\Delta_t^2 U$ and $\Delta_t^3 U$ vanish modulo
+$3^{r+4}$ whenever $E\ge r+4$, since $2r+3,3r+3\ge r+4$.
+Induction gives $\Delta_{3^r}U(n)\equiv-3^{r+2}\bmod 3^{r+3}$.
+Reducing on a common tail proves the claimed period at each precision
+and excludes its quotient by three whenever the period exceeds one.
+
+\subsection{Powers of two}
+Poonen's Theorem~4 \cite[pp.~73--74]{poonen} gives
+$F_{N+2^s}-F_N\equiv 2^{s+4}\bmod 2^{s+5}$ for $s\ge1$ and $N\ge s+4$.
+Taking $N=2n$ and $s=r+1$ shows that a shift $2^r$ has difference
+divisible by exactly $2^{r+5}$ on a tail. As above this proves the
+period and rules out its half when applicable. For a general modulus,
+the Chinese remainder theorem gives the least common multiple of the
+local periods, since each must divide every eventual period.
+
+\section{When does the period start?}
+Periodicity from $n=1$ modulo $q$ is equivalent to $V(n)=0$ for all
+$n\ge1$. Indeed a common period of $a$ and $U$ would make the eventually
+zero difference periodic from the start. Failure at one prime power
+persists for every multiple of it.
+
+For $p\ge5$ the nonunits vanish from the start for $e\le2$.
+Modulo $p^3$, write $j=pk$. After division by $p^2$ we obtain
+\[
+ V(1)/p^2\equiv\sum_{k=0}^{p^2-1}2^{-k}k^2\equiv F_2=3\pmod p
+\]
+by \eqref{eq:sum} at $q=p^2$, since both weights reduce to $2^{-k}$.
+Thus $e=3$ fails.
+
+Modulo $81$, the nonunits vanish for $n\ge2$. At $n=1$ divide by
+$9$ and pair $j=3k$ with $81-3k$ for $1\le k\le13$.
+The squares after division agree modulo $9$, and the weights are opposite
+since $2^3\equiv-1\bmod9$ and $k,27-k$ have opposite parity.
+Thus $81$ works. Modulo $243$ the least eventual period is $27$, yet
+$a(28)\equiv165\ne3=a(1)$ modulo $243$. The residue follows by
+$F_0=1$, $F_N=\sum_{i=1}^N\binom Ni F_{N-i}$ for $1\le N\le56$,
+counting the first block. If periodicity began at one, every eventual
+period would work there, so $243$ fails.
+
+Modulo $8$ the even bases have even coefficients in \eqref{eq:sum}
+and contribute zero. Modulo $16$, $a(1)=3$ and $a(2)=75$ differ
+despite eventual period one. This finishes the proof of Theorem~1.
+
+\section{Consequences}
+\begin{corollary}[{\cite{oeis,lean,vol}}]
+For every prime $p$, the least period of the Fubini numbers $F_{2n}$
+modulo $p$ for $n\ge1$ is the number of nonzero squares modulo $p$.
+For the same ordered partition counts, the greatest common divisor
+of $F_{2n+2}-F_{2n}$ over all $n\ge2$ is $288$, and $F_{2n}\equiv3\bmod72$
+for every $n\ge1$.
+\end{corollary}
+\begin{proof}
+The theorem at $e=1$ gives $1$ at $2$ and $(p-1)/2$ otherwise, precisely
+the counts in \href{https://oeis.org/A130290}{OEIS A130290}.
+For $23$ the first block is $(3,6,14,22,5,3,10,2,4,5,0)$, as in
+\cite{oeis}. The moduli with eventual period one are exactly the divisors
+of $2^5\cdot3^2=288$. For $32$ and $n\ge2$, every even base in
+\eqref{eq:sum} contributes zero because its coefficient is even.
+Thus constancy holds modulo $32$ from index two and modulo $9$ from index
+one. This proves the gcd claim, also proved in \cite{later}. Modulo $72$ constancy starts at one,
+where $F_2=3$.
+\end{proof}
+Thus the difference conjecture holds uniformly in $n$. Its pointwise
+converse fails since $a(3)-a(2)=4608$ is divisible by $4608$.
+The general periodicity conjecture holds eventually. On positive indices
+it fails already modulo $16$, and modulo $32$ the residues are $3,11,11,\ldots$.
+
+In the \href{https://oeis.org/history?seq=A249938\&start=10}{discussion
+of revision 61} (5 December 2020), Provvedi asks
+\lq\lq can period 6 have infinite solutions ?'' and observes that period
+seven does not occur. The theorem answers both points.
+
+\begin{corollary}
+For each integer $t\ge1$, only finitely many positive moduli give the
+even-indexed Fubini numbers $F_{2n}$ a least eventual period dividing $t$.
+They are exactly the divisors of
+\[
+ B(t)=2^{5+v_2(t)}3^{2+v_3(t)}
+ \prod_{\substack{p\ge5\ {\rm prime}\\ (p-1)/2\mid t}}p^{1+v_p(t)},
+\]
+where $v_p(t)$ counts factors of $p$ in $t$. Exactly $152$ moduli have
+least eventual period six and none has least eventual period seven.
+\end{corollary}
+\begin{proof}
+Each local period must divide $t$. For $p\ge5$ the factors $p$ and
+$(p-1)/2$ are coprime, giving the displayed exponent bound and
+$p\le2t+1$. The bounds at two and three follow directly from Theorem~1.
+For $t=1,2,3,6$ the numbers $B(t)$ are $288,2880,6048,786240$,
+with $18,42,48,224$ divisors respectively. Removing periods dividing
+two or three gives $224-42-48+18=152$. Finally $B(7)=B(1)$.
+\end{proof}
+
+\paragraph{Proof scope.}
+The linked Lean declaration \texttt{result} in \cite{lean} proves the
+prime least period on positive indices. The prime-power formulas,
+the criterion for the starting index and the difference results have
+written proofs above. The accompanying program checks finite windows
+for moduli through $400$ using integer recurrences.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} P.~D. Hanna, \href{https://oeis.org/A249938/internal}{OEIS A249938},
+revision 76, \textsc{Comments} (F.~Provvedi, 7 November 2020) and \textsc{Formula}.
+\bibitem{poonen} B.~Poonen, \href{https://www.fq.math.ca/Scanned/26-1/poonen.pdf}{Periodicity of a Combinatorial Sequence},
+\emph{The Fibonacci Quarterly} \textbf{26} (1988), no.~1, 70--76.
+\href{https://doi.org/10.1080/00150517.1988.12429663}{doi:10.1080/00150517.1988.12429663}.
+
+\bibitem{lean} \href{https://github.com/the-omega-institute/trureturing/blob/94d226ebef4ab4d8c191614dd217ffe6414776b3/D5/S1/Recurrence/Periodic/ProvvediEvenFubiniLeastPrimePeriod.lean\#L476}{\texttt{ProvvediEvenFubiniLeastPrimePeriod.lean}}, prime least period on positive indices, 6 November 2026.
+\bibitem{vol} Volkopat, \href{https://github.com/lefttosolve2/open-math-agents/blob/022514693e5c1f783a5a1276277da52046bbce5d/proofs/oeis-a249938.lean\#L829}{\texttt{oeis-a249938.lean}}, 28 November 2026.
+\texttt{OMA.solution}, lines 829--857, combines the uniform difference
+criterion (lines 177--291) and the prime period (lines 293--825 and 829--857).
+\bibitem{later} chronoai-kai, \href{https://github.com/lean4human/L4H-20261211-001733-964A-CommonDivisorsOfEvenFubiniDifferences/blob/16aecbe44a5836071355bd64178b74290d1a331c/lean/proofs/proposition/Solution.lean\#L91}{\texttt{Solution.lean}},
+11 December 2026, \texttt{wishpool\_solution}, uniform difference criterion.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

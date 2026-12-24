@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 78991,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "9919220a4bb755b67201b22c8e75dd46f2a0aa32fc15a821e6b24b19a8726d24",
+      "sha256": "9919220a4bb755b67201b22c8e75dd46f2a0aa32fc15a821e6b24b19a8726d24"
+    },
+    "source": {
+      "bytes": 10114,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "3d4e1274f84a1bd1f434e8d32f1d4043831e96260bc330932a5626d3f015f6d5",
+      "sha256": "3d4e1274f84a1bd1f434e8d32f1d4043831e96260bc330932a5626d3f015f6d5"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We extend Volkopat's solution (28 November 2026, OMA.solution) of Federico Provvedi's prime-period conjecture in OEIS A249938 (revision 76, Comments, 7 November 2020) to all moduli. Pairing opposite residues and tracking their cancellation at prime powers gives the least eventual period of the even-indexed Fubini numbers. We also characterize the moduli for which this period holds from the first positive index.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "94d226ebef4ab4d8c191614dd217ffe6414776b3",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/94d226ebef4ab4d8c191614dd217ffe6414776b3/D5/S1/Recurrence/Periodic/ProvvediEvenFubiniLeastPrimePeriod.lean#L476"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 78991,
+      "sha256": "9919220a4bb755b67201b22c8e75dd46f2a0aa32fc15a821e6b24b19a8726d24",
+      "url": "/api/v1/collected-papers/prov249938/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-24T01:10:15.706855196Z",
+    "record": "prov249938",
+    "repository_name": "10.5281-zenodo.25585270-exact-periods-of-even-indexed-fubini-numbers-for-all-moduli-extending",
+    "source": {
+      "bytes": 10114,
+      "sha256": "3d4e1274f84a1bd1f434e8d32f1d4043831e96260bc330932a5626d3f015f6d5",
+      "url": "/api/v1/collected-papers/prov249938/files/source?version=2"
+    },
+    "title": "Exact periods of even-indexed Fubini numbers for all moduli, extending Volkopat's proof of Provvedi's conjecture",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-24T01:10:15.706855196Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "prov249938"
+  }
+}

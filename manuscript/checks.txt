@@ -1,0 +1,6 @@
+Integer recurrences agree through F_80; initial values and the period-11 block modulo 23 agree.
+46 primes through 199: periods and shorter-shift exclusions on finite windows through a(413).
+Odd primes through 199: power sums through F_826 and paired sums through a(413).
+Modulo 9, 32 and 72 congruences through a(413); first two tail differences have gcd 288.
+Moduli 1 through 400 agree through a(413) with the period and start criteria.
+On each tested tail, every smaller positive shift fails within two blocks.
