@@ -5,13 +5,15 @@
 We extend Volkopat's solution (28 November 2026, OMA.solution) of Federico Provvedi's prime-period conjecture in OEIS A249938 (revision 76, Comments, 7 November 2020) to all moduli. Pairing opposite residues and tracking their cancellation at prime powers gives the least eventual period of the even-indexed Fubini numbers. We also characterize the moduli for which this period holds from the first positive index.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25585271](https://doi.org/10.5281/zenodo.25585271)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25585270](https://doi.org/10.5281/zenodo.25585270)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [prov249938](https://mathesis-omega-research.apps.chrono-ai.fun/papers/prov249938?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Exact periods of even-indexed Fubini numbers for all moduli, extending Volkopat's proof of Provvedi's conjecture. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/prov249938?version=2
+Haobo Ma, Wenlin Zhang (2026). Exact periods of even-indexed Fubini numbers for all moduli, extending Volkopat's proof of Provvedi's conjecture. Mathesis, version 2. https://doi.org/10.5281/zenodo.25585271
 
 ## Statement progress
 
